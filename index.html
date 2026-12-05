@@ -5,82 +5,154 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>گوڵەکانی کوردستان</title>
 <style>
-:root{
-  --bg:#fbf8f2; --card:#ffffff; --text:#2b2a28; --muted:#6b675f; --accent:#2e7d4f; --line:#e8e2d6;
-  color-scheme: light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#161815; --card:#20231f; --text:#efece4; --muted:#a9a59a; --accent:#6fcf97; --line:#33372f;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#161815; --card:#20231f; --text:#efece4; --muted:#a9a59a; --accent:#6fcf97; --line:#33372f;
-  color-scheme: dark;
-}
+:root{--bg:#fbf8f2;--card:#fff;--text:#2b2a28;--muted:#6b675f;--accent:#2e7d4f;--line:#e8e2d6;--soft:#eef6f0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141613;--card:#1e211d;--text:#efece4;--muted:#a9a59a;--accent:#6fcf97;--line:#33372f;--soft:#26302a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141613;--card:#1e211d;--text:#efece4;--muted:#a9a59a;--accent:#6fcf97;--line:#33372f;--soft:#26302a;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
-  font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.9}
-header{text-align:center;padding:48px 20px 24px}
-header h1{margin:0 0 8px;font-size:clamp(2rem,6vw,3rem);color:var(--accent)}
-header p{margin:0 auto;max-width:560px;color:var(--muted);font-size:1.1rem}
-main{max-width:1000px;margin:0 auto;padding:16px 20px 48px;
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
-.card svg{width:110px;height:110px;margin-bottom:8px}
-.card h2{margin:4px 0 0;font-size:1.6rem}
-.sci{color:var(--muted);font-size:.9rem;direction:ltr;font-style:italic;margin-bottom:10px}
-.card p{margin:0;text-align:right}
-.tag{display:inline-block;margin-top:12px;padding:2px 14px;border-radius:99px;
-  background:var(--bg);border:1px solid var(--line);color:var(--accent);font-size:.9rem}
-footer{text-align:center;color:var(--muted);padding:0 20px 32px;font-size:.9rem}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.9;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+nav b{color:var(--accent);font-size:1.2rem}
+nav .links a{color:var(--muted);text-decoration:none;margin-inline-start:16px}
+button{font:inherit;cursor:pointer}
+#theme{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:99px;padding:2px 14px}
+.hero{text-align:center;padding:56px 20px 28px}
+.hero h1{margin:0 0 8px;font-size:clamp(2rem,6vw,3.2rem);color:var(--accent)}
+.hero p{margin:0 auto;max-width:600px;color:var(--muted);font-size:1.1rem}
+section{max-width:1000px;margin:0 auto;padding:16px 20px}
+h2.t{font-size:1.6rem;margin:24px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center;cursor:pointer;transition:transform .2s,box-shadow .2s;color:inherit;font:inherit;width:100%}
+.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.12);outline:2px solid var(--accent)}
+.card svg{width:110px;height:110px}
+.card h3{margin:4px 0 0;font-size:1.6rem}
+.sci{color:var(--muted);font-size:.9rem;direction:ltr;font-style:italic}
+.card p{margin:8px 0;text-align:right}
+.more{color:var(--accent);font-size:.95rem}
+.tag{display:inline-block;padding:0 12px;border-radius:99px;background:var(--soft);color:var(--accent);font-size:.85rem;margin:2px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.reg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.reg div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.reg b{color:var(--accent)}
+.cal{overflow-x:auto}
+.row{display:grid;grid-template-columns:90px repeat(12,minmax(34px,1fr));gap:3px;align-items:center;margin-bottom:4px;min-width:560px;font-size:.78rem;text-align:center}
+.row i{height:20px;border-radius:5px;background:var(--line)}
+.row i.on{background:var(--c)}
+.row span:first-child{text-align:right;font-size:.95rem}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--text);padding:0;width:min(560px,94vw);max-height:88vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.dh{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid var(--line)}
+.dh svg{width:70px;height:70px}
+.dh h3{margin:0;font-size:1.7rem}
+.dh button{margin-inline-start:auto;border:0;background:var(--soft);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:1.2rem}
+.db{padding:6px 20px 20px}
+.it{padding:10px 0;border-bottom:1px dashed var(--line)}
+.it:last-child{border:0}
+.it b{display:block;color:var(--accent);font-size:.95rem}
+footer{text-align:center;color:var(--muted);padding:24px 20px 40px;font-size:.9rem}
 </style>
 </head>
 <body>
-<header>
-  <h1>🌸 گوڵەکانی کوردستان</h1>
-  <p>پێنج گوڵی جوانی کوردستان، لەگەڵ باسکردنێکی کورت دەربارەی هەریەکەیان.</p>
-</header>
-<main id="list"></main>
-<footer>کوردستان، خاکی گوڵ و بەهار 🌿</footer>
+<nav>
+  <b>🌸 گوڵەکانی کوردستان</b>
+  <div><span class="links"><a href="#flowers">گوڵەکان</a><a href="#where">شوێن</a><a href="#season">وەرز</a></span>
+  <button id="theme" aria-label="گۆڕینی مۆد">🌙</button></div>
+</nav>
+
+<div class="hero">
+  <h1>گوڵەکانی کوردستان</h1>
+  <p>پێنج گوڵی جوانی کوردستان بناسە. کلیک لە هەر گوڵێک بکە بۆ بینینی زانیاری تەواو دەربارەی تەمەن، پێکهاتە، وەرز و شوێنی.</p>
+</div>
+
+<section id="flowers"><div class="grid" id="list"></div></section>
+
+<section id="where">
+  <h2 class="t">📍 گوڵەکان لە کوێ زۆرن؟</h2>
+  <div class="reg">
+    <div><b>شاخ و بەرزاییەکان</b><br>سەوسەن و لاڵە لە دامێنی شاخ و شوێنە بەردەڵانەکاندا زیاتر دەبینرێن.</div>
+    <div><b>دەشت و کێڵگەکان</b><br>شقارتە لە دەشت و کێڵگەی گەنم و جۆ و قەراخ ڕێگاکاندا زۆرە.</div>
+    <div><b>لێوارەکان و شوێنی شێدار</b><br>نێرگز لە کەناری ئاو و لەوەڕگە شێدارەکاندا دەڕوێت.</div>
+    <div><b>سێبەر و دارستان</b><br>بنەوشە لە شوێنی سێبەر و بنی دار و شوێنی شێداردا دەبینرێت.</div>
+  </div>
+</section>
+
+<section id="season">
+  <h2 class="t">📅 وەرزی گوڵکردن</h2>
+  <div class="box cal" id="cal"></div>
+</section>
+
+<footer>زانیارییەکان گشتین و بۆ ناسینی گوڵەکانن. کات و شوێنی گوڵکردن بەپێی ئاوهەوا و بەرزایی دەگۆڕێت. 🌿</footer>
+
+<dialog id="dlg"></dialog>
 
 <script>
-var flowers = [
-  {name:"لاڵە", sci:"Tulipa", color:"#d62f3a", center:"#2b2a28", tag:"گوڵی بەهار",
-   text:"لاڵە لە گوڵە بەناوبانگەکانی هەرێمە شاخاویەکانە و لە سەرەتای بەهاردا لە دامێنی شاخ و دەشتەکاندا دەرەکەوێت. رەنگی سوور و شێوەی جامی ئەم گوڵە لە شیعر و گۆرانیدا زۆر باسکراوە."},
-  {name:"نێرگز", sci:"Narcissus", color:"#fffdf5", center:"#f2b705", tag:"بۆنخۆش",
-   text:"نێرگز گوڵێکی سپی و بۆنخۆشە کە ناوەڕاستی زەردە. لە زستانی کۆتایی و سەرەتای بەهاردا دەپشکوێت و بە هێمای جوانی و نوێبوونەوە دادەنرێت."},
-  {name:"شقارتە", sci:"Papaver", color:"#e4572e", center:"#1f1f1f", tag:"گوڵی دەشت",
-   text:"شقارتە گوڵێکی سووری ئاڵە کە لە بەهاردا دەشتەکان و کێڵگەکان دەڕازێنێتەوە. گەڵا نەرمەکانی زوو دەوەرێن، بەڵام لە ماوەی کورتی ژیانیدا دیمەنێکی زۆر جوان دروست دەکات."},
-  {name:"سەوسەن", sci:"Iris", color:"#7a4fc4", center:"#f2b705", tag:"گوڵی شاخ",
-   text:"سەوسەن گوڵێکی بنەوشەیی و جوانە کە لە شوێنە بەرزەکان و دامێنی شاخەکاندا دەڕوێت. شێوەی تایبەتی گەڵاکانی وای کردووە لە نێو گوڵەکاندا بە ئاسانی بناسرێتەوە."},
-  {name:"بنەوشە", sci:"Viola", color:"#8e5bd9", center:"#ffd84d", tag:"گوڵی سێبەر",
-   text:"بنەوشە گوڵێکی بچووک و بۆنخۆشە کە زۆرجار لە شوێنە سێبەر و شیدارەکاندا دەڕوێت. رەنگە مۆرەکەی بەتایبەت لە دەمی بەهاردا خۆشی دەگەیەنێتە دڵ."}
+var M=["کانوونی دووەم","شوبات","ئازار","نیسان","ئایار","حوزەیران","تەمموز","ئاب","ئەیلوول","تشرینی یەکەم","تشرینی دووەم","کانوونی یەکەم"];
+var F=[
+{n:"لاڵە",s:"Tulipa",c:"#d62f3a",m:"#2b2a28",k:6,rx:12,ry:24,tag:"گوڵی بەهار",bl:[3,4,5],
+ d:"لاڵە لە گوڵە بەناوبانگەکانی هەرێمە شاخاویەکانە و لە سەرەتای بەهاردا لە دامێنی شاخ و دەشتەکاندا دەرەکەوێت. ڕەنگی سوور و شێوەی جامی لە شیعر و گۆرانیدا زۆر باسکراوە.",
+ f:[["خێزان","Liliaceae (خێزانی سۆسەن)"],["تەمەن","گیایەکی فرەساڵە. گوڵەکەی تەنها چەند ڕۆژ تا دوو هەفتە دەمێنێتەوە، بەڵام پیازەکەی چەندین ساڵ دەژی."],["پێکهاتە","پیازێکی ژێرزەوی، ڕووەکێکی ڕاست، گەڵای درێژ، و گوڵێک بە ٦ پەرەی گوڵ و ٦ تۆوی نێرینە."],["وەرز","لە ئازار تا ئایار، بەپێی بەرزایی."],["شوێن","دامێنی شاخ، دەشت و شوێنە کراوەکان."],["زانیاری گرنگ","لە چاندن و ڕازاندنەوەدا بەناوبانگە. کێشانی گوڵی کێوی زیان بە ژینگە دەگەیەنێت."]]},
+{n:"نێرگز",s:"Narcissus",c:"#fffdf5",m:"#f2b705",k:6,rx:11,ry:22,tag:"بۆنخۆش",bl:[12,1,2,3],
+ d:"نێرگز گوڵێکی سپی و بۆنخۆشە کە ناوەڕاستی زەردە. لە کۆتایی زستان و سەرەتای بەهاردا دەپشکوێت و هێمای جوانی و نوێبوونەوەیە.",
+ f:[["خێزان","Amaryllidaceae"],["تەمەن","گیایەکی فرەساڵە کە لە پیازەکەیەوە هەموو ساڵێک دووبارە دەڕوێتەوە."],["پێکهاتە","پیاز، گەڵای باریک و درێژ، و چەند گوڵێک لەسەر یەک ساقە. هەر گوڵێک ٦ پەرەی سپی و جامێکی زەردی ناوەڕاستی هەیە."],["وەرز","لە کانوونی یەکەم تا ئازار."],["شوێن","شوێنی شێدار، کەناری ئاو و لەوەڕگە."],["زانیاری گرنگ","بۆنی بەهێزی هەیە. پیازەکەی ژەهراوییە و نابێت بخورێت."]]},
+{n:"شقارتە",s:"Papaver",c:"#e4572e",m:"#1f1f1f",k:4,rx:18,ry:24,tag:"گوڵی دەشت",bl:[4,5,6],
+ d:"شقارتە گوڵێکی سووری ئاڵە کە لە بەهاردا دەشت و کێڵگەکان دەڕازێنێتەوە. پەڕەکانی نەرمن و زوو دەوەرێن، بەڵام دیمەنێکی زۆر جوان دروست دەکەن.",
+ f:[["خێزان","Papaveraceae"],["تەمەن","گیایەکی ساڵانە. لە تۆوەوە دەڕوێت و لە ماوەی چەند مانگێکدا ژیانی تەواو دەبێت."],["پێکهاتە","ساقەیەکی موودار، ٤ پەڕەی گوڵی سوور، تۆوی نێرینەی زۆر و کاپسوولێک کە تۆوی زۆر لەخۆ دەگرێت."],["وەرز","لە نیسان تا حوزەیران."],["شوێن","دەشت، کێڵگەی گەنم و جۆ و قەراخ ڕێگا."],["زانیاری گرنگ","تۆوەکانی زۆر ورد و زۆرن و بەهۆی با و زەویەوە بڵاو دەبنەوە."]]},
+{n:"سەوسەن",s:"Iris",c:"#7a4fc4",m:"#f2b705",k:6,rx:12,ry:23,tag:"گوڵی شاخ",bl:[3,4,5],
+ d:"سەوسەن گوڵێکی بنەوشەیی و جوانە کە لە شوێنی بەرز و دامێنی شاخەکاندا دەڕوێت. شێوەی تایبەتی پەڕەکانی ئاسانی دەناسرێتەوە.",
+ f:[["خێزان","Iridaceae"],["تەمەن","گیایەکی فرەساڵە کە لە ڕەگی ئاسۆیی (ڕایزۆم) هەموو ساڵ نوێ دەبێتەوە."],["پێکهاتە","ڕایزۆمێکی ژێرزەوی، گەڵای شمشێرئاسا، و گوڵێک بە ٣ پەڕەی ڕاستەوە و ٣ پەڕەی شۆڕبووەوە."],["وەرز","لە ئازار تا ئایار."],["شوێن","شاخ و شوێنی بەرد و بەرزایی."],["زانیاری گرنگ","لە گوڵە جوانەکانی هەرێمەکەیە و پاراستنی گرنگە، چونکە هەندێک جۆری دەگمەنن."]]},
+{n:"بنەوشە",s:"Viola",c:"#8e5bd9",m:"#ffd84d",k:5,rx:11,ry:20,tag:"گوڵی سێبەر",bl:[2,3,4],
+ d:"بنەوشە گوڵێکی بچووک و بۆنخۆشە کە زۆرجار لە شوێنی سێبەر و شێدارەکاندا دەڕوێت. لە سەرەتای بەهاردا دەپشکوێت.",
+ f:[["خێزان","Violaceae"],["تەمەن","زۆربەی جۆرەکانی فرەساڵەن و لە ڕەگ و ساقەی خشۆکەوە دەمێننەوە."],["پێکهاتە","گیایەکی نزم، گەڵای دڵئاسا، و گوڵێک بە ٥ پەڕەی گوڵ."],["وەرز","لە شوبات تا نیسان."],["شوێن","سێبەر، بنی دار و شوێنی شێدار."],["زانیاری گرنگ","بۆنی خۆشی هەیە و لە گوڵە ناسراوەکانی بەهارە."]]}
 ];
 
-function svg(c, mid){
-  var p = "";
-  for (var i = 0; i < 6; i++){
-    p += '<ellipse cx="50" cy="26" rx="13" ry="22" fill="' + c + '" stroke="rgba(0,0,0,.18)" stroke-width="1" transform="rotate(' + (i*60) + ' 50 50)"/>';
+function svg(f){
+  var p="",i,a;
+  for(i=0;i<f.k;i++){
+    a=i*360/f.k;
+    p+='<ellipse cx="50" cy="'+(50-f.ry+4)+'" rx="'+f.rx+'" ry="'+f.ry+'" fill="'+f.c+'" stroke="rgba(0,0,0,.2)" transform="rotate('+a+' 50 50)"/>';
   }
-  return '<svg viewBox="0 0 100 100" aria-hidden="true">' + p + '<circle cx="50" cy="50" r="10" fill="' + mid + '"/></svg>';
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">'+p+'<circle cx="50" cy="50" r="9" fill="'+f.m+'"/></svg>';
 }
 
-var list = document.getElementById("list");
-flowers.forEach(function(f){
-  var d = document.createElement("article");
-  d.className = "card";
-  d.innerHTML = svg(f.color, f.center) +
-    "<h2>" + f.name + "</h2>" +
-    '<div class="sci">' + f.sci + "</div>" +
-    "<p>" + f.text + "</p>" +
-    '<span class="tag">' + f.tag + "</span>";
-  list.appendChild(d);
+var list=document.getElementById("list"),dlg=document.getElementById("dlg");
+F.forEach(function(f,i){
+  var b=document.createElement("button");
+  b.className="card";
+  b.innerHTML=svg(f)+"<h3>"+f.n+'</h3><div class="sci">'+f.s+"</div><p>"+f.d+'</p><span class="tag">'+f.tag+'</span><br><span class="more">زانیاری زیاتر ←</span>';
+  b.onclick=function(){open_(i)};
+  list.appendChild(b);
 });
+
+function open_(i){
+  var f=F[i],h='<div class="dh">'+svg(f)+'<div><h3>'+f.n+'</h3><div class="sci">'+f.s+'</div></div><button id="x" aria-label="داخستن">✕</button></div><div class="db">';
+  f.f.forEach(function(r){h+='<div class="it"><b>'+r[0]+"</b>"+r[1]+"</div>"});
+  dlg.innerHTML=h+"</div>";
+  dlg.showModal();
+  document.getElementById("x").onclick=function(){dlg.close()};
+}
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+
+var cal=document.getElementById("cal"),h='<div class="row"><span></span>';
+M.forEach(function(m,i){h+="<span>"+(i+1)+"</span>"});
+h+="</div>";
+F.forEach(function(f){
+  h+='<div class="row" style="--c:'+(f.c==="#fffdf5"?"#e0c34a":f.c)+'"><span>'+f.n+"</span>";
+  M.forEach(function(m,i){h+='<i class="'+(f.bl.indexOf(i+1)>-1?"on":"")+'" title="'+m+'"></i>'});
+  h+="</div>";
+});
+cal.innerHTML=h+'<p style="color:var(--muted);font-size:.85rem;margin:8px 0 0">ژمارەکان مانگەکانن: ١ کانوونی دووەم، ٢ شوبات، ٣ ئازار ... ١٢ کانوونی یەکەم.</p>';
+
+var root=document.documentElement,btn=document.getElementById("theme");
+function dark(){var t=root.getAttribute("data-theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}
+function paint(){btn.textContent=dark()?"☀️":"🌙"}
+try{var s=localStorage.getItem("theme");if(s)root.setAttribute("data-theme",s)}catch(e){}
+btn.onclick=function(){
+  var n=dark()?"light":"dark";
+  root.setAttribute("data-theme",n);
+  try{localStorage.setItem("theme",n)}catch(e){}
+  paint();
+};
+paint();
 </script>
 </body>
 </html>
