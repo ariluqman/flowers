@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>گوڵەکانی کوردستان</title>
+<style>
+:root{
+  --bg:#fbf8f2; --card:#ffffff; --text:#2b2a28; --muted:#6b675f; --accent:#2e7d4f; --line:#e8e2d6;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#161815; --card:#20231f; --text:#efece4; --muted:#a9a59a; --accent:#6fcf97; --line:#33372f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#161815; --card:#20231f; --text:#efece4; --muted:#a9a59a; --accent:#6fcf97; --line:#33372f;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,"Segoe UI",Arial,sans-serif;line-height:1.9}
+header{text-align:center;padding:48px 20px 24px}
+header h1{margin:0 0 8px;font-size:clamp(2rem,6vw,3rem);color:var(--accent)}
+header p{margin:0 auto;max-width:560px;color:var(--muted);font-size:1.1rem}
+main{max-width:1000px;margin:0 auto;padding:16px 20px 48px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+.card svg{width:110px;height:110px;margin-bottom:8px}
+.card h2{margin:4px 0 0;font-size:1.6rem}
+.sci{color:var(--muted);font-size:.9rem;direction:ltr;font-style:italic;margin-bottom:10px}
+.card p{margin:0;text-align:right}
+.tag{display:inline-block;margin-top:12px;padding:2px 14px;border-radius:99px;
+  background:var(--bg);border:1px solid var(--line);color:var(--accent);font-size:.9rem}
+footer{text-align:center;color:var(--muted);padding:0 20px 32px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌸 گوڵەکانی کوردستان</h1>
+  <p>پێنج گوڵی جوانی کوردستان، لەگەڵ باسکردنێکی کورت دەربارەی هەریەکەیان.</p>
+</header>
+<main id="list"></main>
+<footer>کوردستان، خاکی گوڵ و بەهار 🌿</footer>
+
+<script>
+var flowers = [
+  {name:"لاڵە", sci:"Tulipa", color:"#d62f3a", center:"#2b2a28", tag:"گوڵی بەهار",
+   text:"لاڵە لە گوڵە بەناوبانگەکانی هەرێمە شاخاویەکانە و لە سەرەتای بەهاردا لە دامێنی شاخ و دەشتەکاندا دەرەکەوێت. رەنگی سوور و شێوەی جامی ئەم گوڵە لە شیعر و گۆرانیدا زۆر باسکراوە."},
+  {name:"نێرگز", sci:"Narcissus", color:"#fffdf5", center:"#f2b705", tag:"بۆنخۆش",
+   text:"نێرگز گوڵێکی سپی و بۆنخۆشە کە ناوەڕاستی زەردە. لە زستانی کۆتایی و سەرەتای بەهاردا دەپشکوێت و بە هێمای جوانی و نوێبوونەوە دادەنرێت."},
+  {name:"شقارتە", sci:"Papaver", color:"#e4572e", center:"#1f1f1f", tag:"گوڵی دەشت",
+   text:"شقارتە گوڵێکی سووری ئاڵە کە لە بەهاردا دەشتەکان و کێڵگەکان دەڕازێنێتەوە. گەڵا نەرمەکانی زوو دەوەرێن، بەڵام لە ماوەی کورتی ژیانیدا دیمەنێکی زۆر جوان دروست دەکات."},
+  {name:"سەوسەن", sci:"Iris", color:"#7a4fc4", center:"#f2b705", tag:"گوڵی شاخ",
+   text:"سەوسەن گوڵێکی بنەوشەیی و جوانە کە لە شوێنە بەرزەکان و دامێنی شاخەکاندا دەڕوێت. شێوەی تایبەتی گەڵاکانی وای کردووە لە نێو گوڵەکاندا بە ئاسانی بناسرێتەوە."},
+  {name:"بنەوشە", sci:"Viola", color:"#8e5bd9", center:"#ffd84d", tag:"گوڵی سێبەر",
+   text:"بنەوشە گوڵێکی بچووک و بۆنخۆشە کە زۆرجار لە شوێنە سێبەر و شیدارەکاندا دەڕوێت. رەنگە مۆرەکەی بەتایبەت لە دەمی بەهاردا خۆشی دەگەیەنێتە دڵ."}
+];
+
+function svg(c, mid){
+  var p = "";
+  for (var i = 0; i < 6; i++){
+    p += '<ellipse cx="50" cy="26" rx="13" ry="22" fill="' + c + '" stroke="rgba(0,0,0,.18)" stroke-width="1" transform="rotate(' + (i*60) + ' 50 50)"/>';
+  }
+  return '<svg viewBox="0 0 100 100" aria-hidden="true">' + p + '<circle cx="50" cy="50" r="10" fill="' + mid + '"/></svg>';
+}
+
+var list = document.getElementById("list");
+flowers.forEach(function(f){
+  var d = document.createElement("article");
+  d.className = "card";
+  d.innerHTML = svg(f.color, f.center) +
+    "<h2>" + f.name + "</h2>" +
+    '<div class="sci">' + f.sci + "</div>" +
+    "<p>" + f.text + "</p>" +
+    '<span class="tag">' + f.tag + "</span>";
+  list.appendChild(d);
+});
+</script>
+</body>
+</html>
